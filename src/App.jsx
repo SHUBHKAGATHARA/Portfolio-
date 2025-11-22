@@ -1,6 +1,5 @@
 import React from 'react';
 import './App.css';
-import Scene3D from './components/Scene3D';
 import { FaGithub, FaLinkedin, FaInstagram, FaFacebook } from 'react-icons/fa';
 import { useEffect, useState } from 'react';
 
@@ -62,7 +61,6 @@ function App() {
 
       {/* Hero Section */}
       <section id="home" className="hero">
-        <Scene3D />
         <div className="hero-content">
           <p className="greeting">Hello, I'm</p>
           <h1 className="hero-title">Shubham Kagathara</h1>
@@ -96,6 +94,12 @@ function App() {
         <h2 className="section-title">About Me</h2>
         <div className="about-content">
           <div className="about-simple">
+            <div className="profile-section">
+              <div className="profile-image-simple">
+                <img src="/images/profile.jpg" alt="Shubham Kagathara" />
+              </div>
+            </div>
+
             <div className="about-intro">
               <p className="intro-text">
                 Hi! I'm <span className="highlight">Shubham Kagathara</span>, a passionate student developer 
