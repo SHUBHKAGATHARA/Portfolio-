@@ -10,43 +10,43 @@ import { SiTailwindcss, SiMongodb, SiFirebase, SiTypescript } from 'react-icons/
 const Projects = () => {
   const projects = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce platform with payment integration, admin dashboard, and real-time inventory management.',
+      title: 'Salon Website',
+      description: 'Modern and elegant salon website with booking features and showcase of services for beauty professionals.',
       image: '/images/project1.jpg',
-      tech: ['React', 'Node.js', 'MongoDB', 'Tailwind'],
+      tech: ['React', 'CSS', 'JavaScript', 'Tailwind'],
       icons: [FaReact, FaNodeJs, SiMongodb, SiTailwindcss],
-      liveLink: 'https://example.com',
-      githubLink: 'https://github.com',
+      liveLink: 'https://salon-site-by-shubham-kagathara.vercel.app/',
+      githubLink: 'https://github.com/SHUBHKAGATHARA/SalonSite',
       color: 'from-neon-cyan to-neon-blue',
     },
     {
-      title: 'AI-Powered Dashboard',
-      description: 'Analytics dashboard with AI-driven insights, data visualization, and predictive modeling capabilities.',
+      title: 'Hustle For Muscle',
+      description: 'A comprehensive gym and fitness website with modern design and interactive features for fitness enthusiasts.',
       image: '/images/project2.jpg',
-      tech: ['React', 'TypeScript', 'Python', 'Firebase'],
+      tech: ['React', 'CSS', 'JavaScript', 'Tailwind'],
       icons: [FaReact, SiTypescript, FaPython, SiFirebase],
-      liveLink: 'https://example.com',
-      githubLink: 'https://github.com',
+      liveLink: 'https://hustle-for-muscle-by-shubham-kagathara.vercel.app/',
+      githubLink: 'https://github.com/SHUBHKAGATHARA/HustleForMuscle',
       color: 'from-neon-purple to-neon-pink',
     },
     {
-      title: 'Social Media App',
-      description: 'Modern social platform with real-time messaging, media sharing, and advanced privacy controls.',
+      title: 'Advocate Portfolio',
+      description: 'Professional legal services website for Adv. Kishor Kagathara with modern design and contact functionality.',
       image: '/images/project3.jpg',
-      tech: ['React', 'Node.js', 'MongoDB', 'Tailwind'],
+      tech: ['Next.js', 'TypeScript', 'Tailwind', 'Framer Motion'],
       icons: [FaReact, FaNodeJs, SiMongodb, SiTailwindcss],
-      liveLink: 'https://example.com',
-      githubLink: 'https://github.com',
+      liveLink: 'https://kbkagathara-advocate.vercel.app/',
+      githubLink: 'https://github.com/SHUBHKAGATHARA/Advocate-Site',
       color: 'from-neon-blue to-neon-purple',
     },
     {
-      title: 'Task Management System',
-      description: 'Collaborative project management tool with kanban boards, time tracking, and team analytics.',
+      title: 'LearnX Institute',
+      description: 'Educational institute website with course listings, enrollment features, and student management system.',
       image: '/images/project4.jpg',
       tech: ['React', 'TypeScript', 'Firebase', 'Tailwind'],
       icons: [FaReact, SiTypescript, SiFirebase, SiTailwindcss],
-      liveLink: 'https://example.com',
-      githubLink: 'https://github.com',
+      liveLink: 'https://learn-x-institute-by-shubham-kagathara.vercel.app/',
+      githubLink: 'https://github.com/SHUBHKAGATHARA',
       color: 'from-neon-cyan to-neon-purple',
     },
     {
@@ -90,12 +90,12 @@ const Projects = () => {
               <Card className="h-full flex flex-col group overflow-hidden relative">
                 {/* Project Image */}
                 <div className="relative h-48 mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-dark-700 to-dark-800">
-                  <div 
+                  <div
                     className="absolute inset-0 bg-cover bg-center opacity-50 group-hover:scale-110 transition-transform duration-500"
                     style={{ backgroundImage: `url(${project.image})` }}
                   />
                   <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-30 group-hover:opacity-50 transition-opacity duration-300`} />
-                  
+
                   {/* Hover Overlay */}
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -129,7 +129,7 @@ const Projects = () => {
                 <h3 className="text-xl font-bold text-white mb-3 transition-colors duration-300">
                   {project.title}
                 </h3>
-                
+
                 <p className="text-gray-400 text-sm mb-4 flex-grow">
                   {project.description}
                 </p>

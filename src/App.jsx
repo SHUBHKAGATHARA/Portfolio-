@@ -35,7 +35,7 @@ function App() {
         scrollProgress.style.width = scrollPercentage + '%';
       }
     };
-    
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -102,7 +102,7 @@ function App() {
 
             <div className="about-intro">
               <p className="intro-text">
-                Hi! I'm <span className="highlight">Shubham Kagathara</span>, a passionate student developer 
+                Hi! I'm <span className="highlight">Shubham Kagathara</span>, a passionate student developer
                 from Dhrol, Gujarat. I love creating beautiful and functional web experiences.
               </p>
             </div>
@@ -170,7 +170,7 @@ function App() {
               <span>JavaScript</span>
             </div>
             <div className="project-links">
-              <a href="https://hustle-for-muscle.vercel.app/#" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
+              <a href="https://hustle-for-muscle-by-shubham-kagathara.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
               <a href="https://github.com/SHUBHKAGATHARA/HustleForMuscle" target="_blank" rel="noopener noreferrer" className="project-link">GitHub</a>
             </div>
           </div>
@@ -185,7 +185,7 @@ function App() {
               <span>JavaScript</span>
             </div>
             <div className="project-links">
-              <a href="https://salon-site-two.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
+              <a href="https://salon-site-by-shubham-kagathara.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
               <a href="https://github.com/SHUBHKAGATHARA/SalonSite" target="_blank" rel="noopener noreferrer" className="project-link">GitHub</a>
             </div>
           </div>
@@ -200,7 +200,7 @@ function App() {
               <span>JavaScript</span>
             </div>
             <div className="project-links">
-              <a href="https://advocate-site-nu.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
+              <a href="https://kbkagathara-advocate.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
               <a href="https://github.com/SHUBHKAGATHARA/Advocate-Site" target="_blank" rel="noopener noreferrer" className="project-link">GitHub</a>
             </div>
           </div>
@@ -215,7 +215,7 @@ function App() {
               <span>JavaScript</span>
             </div>
             <div className="project-links">
-              <a href="https://learn-x-institute.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
+              <a href="https://rameshwaragrodhrol.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link">Live Demo</a>
               <a href="https://github.com/SHUBHKAGATHARA/LearnX-Institute" target="_blank" rel="noopener noreferrer" className="project-link">GitHub</a>
             </div>
           </div>
@@ -245,7 +245,7 @@ function App() {
               </div>
             ))}
           </div>
-          
+
           <div className="skill-category">
             <h3>Backend</h3>
             {[
@@ -275,7 +275,7 @@ function App() {
           <div className="testimonial-card">
             <div className="quote-icon">"</div>
             <p className="testimonial-text">
-              Outstanding work! The website exceeded our expectations. Professional, 
+              Outstanding work! The website exceeded our expectations. Professional,
               creative, and delivered on time. Highly recommended!
             </p>
             <div className="testimonial-author">
@@ -290,7 +290,7 @@ function App() {
           <div className="testimonial-card">
             <div className="quote-icon">"</div>
             <p className="testimonial-text">
-              Incredible attention to detail and stunning design. The project was 
+              Incredible attention to detail and stunning design. The project was
               completed flawlessly. Will definitely work together again!
             </p>
             <div className="testimonial-author">
@@ -305,7 +305,7 @@ function App() {
           <div className="testimonial-card">
             <div className="quote-icon">"</div>
             <p className="testimonial-text">
-              Great communication, innovative solutions, and excellent results. 
+              Great communication, innovative solutions, and excellent results.
               A true professional who brings ideas to life perfectly.
             </p>
             <div className="testimonial-author">
@@ -337,7 +337,7 @@ function App() {
               <p>Dhrol, Dist. Jamnagar, Gujarat</p>
             </div>
           </div>
-          
+
           <form className="contact-form">
             <input type="text" placeholder="Your Name" required />
             <input type="email" placeholder="Your Email" required />
