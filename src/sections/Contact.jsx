@@ -1,280 +1,122 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import Card from '../components/Card';
-import Button from '../components/Button';
-import SectionTitle from '../components/SectionTitle';
-import { HiMail, HiPhone, HiLocationMarker } from 'react-icons/hi';
+import { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaWhatsapp, FaLinkedin } from 'react-icons/fa';
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+export default function Contact() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ name:'', email:'', subject:'', message:'' });
 
-  const [errors, setErrors] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
 
-  const contactInfo = [
-    {
-      icon: HiMail,
-      title: 'Email',
-      value: 'kagatharashubham9@gmail.com',
-      href: 'mailto:kagatharashubham9@gmail.com',
-      color: 'text-neon-cyan',
-    },
-    {
-      icon: HiPhone,
-      title: 'Mobile',
-      value: '+91 8799380134',
-      href: 'tel:+918799380134',
-      color: 'text-neon-purple',
-    },
-    {
-      icon: HiLocationMarker,
-      title: 'Location',
-      value: 'Dhrol, Dist. Jamnagar, Gujarat',
-      color: 'text-neon-blue',
-    },
+  const handleSubmit = e => {
+    e.preventDefault();
+    // Simulate send
+    setTimeout(() => setSent(true), 600);
+  };
+
+  const CONTACTS = [
+    { Icon: FaEnvelope,     label: 'Email',    value: 'kagatharashubham9@gmail.com', href: 'mailto:kagatharashubham9@gmail.com', color: '#6C63FF' },
+    { Icon: FaPhone,        label: 'Phone',    value: '+91 8799380134',             href: 'tel:+918799380134',                  color: '#00D4FF' },
+    { Icon: FaMapMarkerAlt, label: 'Location', value: 'Dhrol, Gujarat, India',      href: '#',                                  color: '#FF6584' },
+    { Icon: FaWhatsapp,     label: 'WhatsApp', value: 'Chat on WhatsApp',           href: 'https://wa.me/918799380134?text=Hi%20Shubham', color: '#25D366' },
+    { Icon: FaLinkedin,     label: 'LinkedIn', value: 'Connect with me',            href: 'https://linkedin.com',               color: '#0077B5' },
   ];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!formData.name.trim()) {
-      newErrors.name = 'Name is required';
-    }
-    
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid';
-    }
-    
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
-    }
-    
-    return newErrors;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const newErrors = validateForm();
-    
-    if (Object.keys(newErrors).length === 0) {
-      // Form is valid, submit it
-      console.log('Form submitted:', formData);
-      setIsSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => setIsSubmitted(false), 5000);
-    } else {
-      setErrors(newErrors);
-    }
-  };
-
   return (
-    <section id="contact" className="py-20 bg-dark-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle subtitle="Let's work together">
-          Get In Touch
-        </SectionTitle>
+    <section id="contact" className="contact-premium section-base" ref={ref}>
+      <motion.div
+        className="section-header"
+        initial={{ opacity:0, y:30 }}
+        animate={inView ? { opacity:1, y:0 } : {}}
+        transition={{ duration:0.6 }}
+      >
+        <span className="section-label">Let's Talk</span>
+        <h2 className="section-title-premium">
+          Get In <span className="gradient-text">Touch</span>
+        </h2>
+        <p className="section-desc">Have a project in mind or want to collaborate? I'd love to hear from you.</p>
+      </motion.div>
 
+      <div className="contact-layout">
+        {/* Left — contact cards */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="contact-cards"
+          initial={{ opacity:0, x:-40 }}
+          animate={inView ? { opacity:1, x:0 } : {}}
+          transition={{ delay:0.2 }}
         >
-          <p className="text-lg text-gray-300">
-            Have a project in mind or just want to chat? Feel free to reach out!
-            I'm always open to discussing new projects, creative ideas, or opportunities.
-          </p>
+          {CONTACTS.map(({ Icon, label, value, href, color }) => (
+            <motion.a
+              key={label}
+              href={href}
+              target={href.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              className="contact-card-premium"
+              style={{ '--c-color': color }}
+              whileHover={{ x:6, borderColor:`${color}66` }}
+            >
+              <div className="contact-icon-wrap" style={{ background:`${color}18`, color }}>
+                <Icon />
+              </div>
+              <div>
+                <strong className="c-label">{label}</strong>
+                <span className="c-value">{value}</span>
+              </div>
+            </motion.a>
+          ))}
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h3 className="text-2xl font-bold gradient-text mb-8">
-              Contact Information
-            </h3>
-            
-            <div className="space-y-6 mb-8">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  {info.href ? (
-                    <a
-                      href={info.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                    >
-                      <Card hover className="flex items-center gap-4">
-                        <div className={`text-4xl ${info.color}`}>
-                          <info.icon />
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">{info.title}</p>
-                          <p className="text-white font-medium">{info.value}</p>
-                        </div>
-                      </Card>
-                    </a>
-                  ) : (
-                    <Card hover={false} className="flex items-center gap-4">
-                      <div className={`text-4xl ${info.color}`}>
-                        <info.icon />
-                      </div>
-                      <div>
-                        <p className="text-gray-400 text-sm">{info.title}</p>
-                        <p className="text-white font-medium">{info.value}</p>
-                      </div>
-                    </Card>
-                  )}
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Decorative Image/Illustration */}
+        {/* Right — form */}
+        <motion.div
+          className="contact-form-wrap"
+          initial={{ opacity:0, x:40 }}
+          animate={inView ? { opacity:1, x:0 } : {}}
+          transition={{ delay:0.3 }}
+        >
+          {sent ? (
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="hidden lg:block"
+              className="form-success"
+              initial={{ scale:0.8, opacity:0 }}
+              animate={{ scale:1, opacity:1 }}
             >
-              <div className="relative h-64 rounded-xl overflow-hidden glass">
-                <div className="absolute inset-0 bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <HiMail className="text-9xl text-neon-cyan/30" />
+              <span className="success-icon">✅</span>
+              <h3>Message Sent!</h3>
+              <p>Thanks for reaching out. I'll reply within 24 hours.</p>
+            </motion.div>
+          ) : (
+            <form className="premium-form" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Your Name</label>
+                  <input name="name" placeholder="Shyam Gadara" value={form.name} onChange={handleChange} required />
+                </div>
+                <div className="form-group">
+                  <label>Email Address</label>
+                  <input name="email" type="email" placeholder="email@example.com" value={form.email} onChange={handleChange} required />
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Card>
-              <h3 className="text-2xl font-bold gradient-text mb-6">
-                Send Me a Message
-              </h3>
-
-              {isSubmitted && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg"
-                >
-                  <p className="text-green-400 font-medium">
-                    ✓ Message sent successfully! I'll get back to you soon.
-                  </p>
-                </motion.div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name Input */}
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                    Your Name
-                  </label>
-                  <motion.input
-                    whileFocus={{ scale: 1.02 }}
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-dark-700 border ${
-                      errors.name ? 'border-red-500' : 'border-gray-600'
-                    } rounded-lg text-white focus:outline-none focus:border-white transition-all duration-300`}
-                    placeholder="John Doe"
-                  />
-                  {errors.name && (
-                    <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-                  )}
-                </div>
-
-                {/* Email Input */}
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                    Your Email
-                  </label>
-                  <motion.input
-                    whileFocus={{ scale: 1.02 }}
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={`w-full px-4 py-3 bg-dark-700 border ${
-                      errors.email ? 'border-red-500' : 'border-gray-600'
-                    } rounded-lg text-white focus:outline-none focus:border-white transition-all duration-300`}
-                    placeholder="john@example.com"
-                  />
-                  {errors.email && (
-                    <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-                  )}
-                </div>
-
-                {/* Message Input */}
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                    Your Message
-                  </label>
-                  <motion.textarea
-                    whileFocus={{ scale: 1.02 }}
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows="5"
-                    className={`w-full px-4 py-3 bg-dark-700 border ${
-                      errors.message ? 'border-red-500' : 'border-gray-600'
-                    } rounded-lg text-white focus:outline-none focus:border-white transition-all duration-300 resize-none`}
-                    placeholder="Tell me about your project..."
-                  />
-                  {errors.message && (
-                    <p className="text-red-500 text-sm mt-1">{errors.message}</p>
-                  )}
-                </div>
-
-                {/* Submit Button */}
-                <Button type="submit" variant="primary" className="w-full">
-                  Send Message
-                </Button>
-              </form>
-            </Card>
-          </motion.div>
-        </div>
+              <div className="form-group">
+                <label>Subject</label>
+                <input name="subject" placeholder="Project Inquiry" value={form.subject} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <label>Message</label>
+                <textarea name="message" rows="5" placeholder="Tell me about your project..." value={form.message} onChange={handleChange} required />
+              </div>
+              <motion.button
+                type="submit"
+                className="btn-glow form-submit"
+                whileHover={{ scale:1.03, boxShadow:'0 0 28px rgba(108,99,255,0.5)' }}
+                whileTap={{ scale:0.97 }}
+              >
+                Send Message →
+              </motion.button>
+            </form>
+          )}
+        </motion.div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

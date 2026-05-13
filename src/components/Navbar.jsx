@@ -1,122 +1,136 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const NAV_LINKS = [
+  { label: 'Home',         id: 'home' },
+  { label: 'About',        id: 'about' },
+  { label: 'Projects',     id: 'projects' },
+  { label: 'Skills',       id: 'skills' },
+  { label: 'Testimonials', id: 'testimonials' },
+  { label: 'Contact',      id: 'contact' },
+];
 
-  const menuItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Contact', href: '#contact' },
-  ];
+export default function Navbar() {
+  const [scrolled, setScrolled]   = useState(false);
+  const [active,   setActive]     = useState('home');
+  const [open,     setOpen]       = useState(false);
+  const [progress, setProgress]   = useState(0);
 
+  /* scroll progress + shrink */
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      const top = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(top > 40);
+      setProgress((top / total) * 100);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleMenuClick = (href) => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  /* active section tracker */
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => e.isIntersecting && setActive(e.target.id)),
+      { threshold: 0.4 }
+    );
+    NAV_LINKS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setOpen(false);
   };
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'glass shadow-lg' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
+    <>
+      {/* Progress bar */}
+      <div className="nav-progress" style={{ width: `${progress}%` }} />
+
+      <motion.nav
+        className={`premium-navbar ${scrolled ? 'scrolled' : ''}`}
+        initial={{ y: -80 }}
+        animate={{ y: 0 }}
+        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+      >
+        <div className="nav-inner">
+          <div style={{ width: '40px' }} /> {/* Spacer if needed, or just remove */}
+
+          {/* Desktop links */}
+          <ul className="nav-links-desktop">
+            {NAV_LINKS.map(({ label, id }) => (
+              <li key={id}>
+                <button
+                  className={`nav-link ${active === id ? 'active' : ''}`}
+                  onClick={() => scrollTo(id)}
+                >
+                  {label}
+                  {active === id && (
+                    <motion.span
+                      className="nav-link-underline"
+                      layoutId="nav-underline"
+                      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* CTA */}
           <motion.a
-            href="#home"
-            className="text-xl md:text-2xl font-bold gradient-text"
-            whileHover={{ scale: 1.05 }}
-            onClick={(e) => {
-              e.preventDefault();
-              handleMenuClick('#home');
-            }}
+            href="/resume.jpg"
+            target="_blank"
+            className="nav-cta"
+            whileHover={{ scale: 1.05, boxShadow: '0 0 24px rgba(108,99,255,0.5)' }}
+            whileTap={{ scale: 0.97 }}
           >
-            [YOUR NAME]
+            Resume ↗
           </motion.a>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {menuItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                className="text-gray-300 hover:text-white transition-colors duration-300 relative group"
-                whileHover={{ scale: 1.05 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleMenuClick(item.href);
-                }}
-              >
-                {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-3xl text-white"
-          >
-            {isMobileMenuOpen ? <HiX /> : <HiMenuAlt3 />}
-          </motion.button>
+          {/* Hamburger */}
+          <button className="hamburger" onClick={() => setOpen(!open)} aria-label="Menu">
+            <span className={open ? 'ham-line open-1' : 'ham-line'} />
+            <span className={open ? 'ham-line open-2' : 'ham-line'} />
+            <span className={open ? 'ham-line open-3' : 'ham-line'} />
+          </button>
         </div>
-      </div>
+      </motion.nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile drawer */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {open && (
           <motion.div
+            className="mobile-drawer"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed top-16 right-0 bottom-0 w-64 glass md:hidden shadow-2xl"
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
-            <div className="flex flex-col space-y-6 p-8">
-              {menuItems.map((item, index) => (
-                <motion.a
-                  key={item.name}
-                  href={item.href}
-                  initial={{ opacity: 0, x: 50 }}
+            <ul>
+              {NAV_LINKS.map(({ label, id }, i) => (
+                <motion.li
+                  key={id}
+                  initial={{ opacity: 0, x: 40 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-lg text-gray-300 hover:text-white transition-colors duration-300"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleMenuClick(item.href);
-                  }}
+                  transition={{ delay: i * 0.07 }}
                 >
-                  {item.name}
-                </motion.a>
+                  <button
+                    className={`drawer-link ${active === id ? 'active' : ''}`}
+                    onClick={() => scrollTo(id)}
+                  >
+                    {label}
+                  </button>
+                </motion.li>
               ))}
-            </div>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </>
   );
-};
-
-export default Navbar;
+}

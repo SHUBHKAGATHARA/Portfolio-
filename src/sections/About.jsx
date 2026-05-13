@@ -1,155 +1,129 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import Card from '../components/Card';
-import SectionTitle from '../components/SectionTitle';
-import { HiCode, HiBriefcase, HiAcademicCap } from 'react-icons/hi';
 
-const AnimatedCounter = ({ end, duration = 2, suffix = '' }) => {
-  const [count, setCount] = useState(0);
+const fadeUp = (delay = 0) => ({
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay, ease: [0.4,0,0.2,1] } },
+});
+
+const STATS = [
+  { value: 9,  suffix: '+', label: 'Projects Built' },
+  { value: 3,  suffix: '+', label: 'Happy Clients' },
+  { value: 1,  suffix: '+', label: 'Years Experience' },
+  { value: 12, suffix: '+', label: 'Technologies' },
+];
+
+const INFO = [
+  { emoji: '🎓', title: 'Education',   desc: 'Pursuing Graduation (2027)' },
+  { emoji: '📍', title: 'Location',    desc: 'Dhrol, Gujarat, India' },
+  { emoji: '📧', title: 'Email',       desc: 'kagatharashubham9@gmail.com' },
+  { emoji: '📱', title: 'Phone',       desc: '+91 8799380134' },
+];
+
+export default function About() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (isInView) {
-      let startTime;
-      const animate = (currentTime) => {
-        if (!startTime) startTime = currentTime;
-        const progress = (currentTime - startTime) / (duration * 1000);
-        
-        if (progress < 1) {
-          setCount(Math.floor(end * progress));
-          requestAnimationFrame(animate);
-        } else {
-          setCount(end);
-        }
-      };
-      requestAnimationFrame(animate);
-    }
-  }, [isInView, end, duration]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
-
-const About = () => {
-  const timeline = [
-    {
-      year: '2027',
-      title: 'Graduation (Expected)',
-      company: 'Pursuing Graduation',
-      icon: HiAcademicCap,
-      description: 'Currently pursuing graduation, expected to complete in 2027',
-    },
-    {
-      year: '2023',
-      title: 'Completed 12th Standard',
-      company: 'Higher Secondary Education',
-      icon: HiAcademicCap,
-      description: 'Successfully completed higher secondary education',
-    },
-    {
-      year: '2021',
-      title: 'Completed 10th Standard',
-      company: 'Secondary Education',
-      icon: HiAcademicCap,
-      description: 'Completed secondary education with good grades',
-    },
-  ];
-
-  const stats = [
-    { label: 'Year Experience', value: 1, suffix: '+' },
-    { label: 'Projects Completed', value: 9, suffix: '+' },
-    { label: 'Happy Clients', value: 3, suffix: '+' },
-    { label: 'Technologies', value: 20, suffix: '+' },
-  ];
+  const inView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="about" className="py-20 bg-gradient-to-b from-dark-900 to-dark-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionTitle subtitle="Get to know me better">
-          About Me
-        </SectionTitle>
+    <section id="about" className="about-premium section-base" ref={ref}>
+      {/* Header */}
+      <motion.div
+        className="section-header"
+        variants={fadeUp(0)}
+        initial="hidden"
+        animate={inView ? 'visible' : 'hidden'}
+      >
+        <span className="section-label">Who I Am</span>
+        <h2 className="section-title-premium">About <span className="gradient-text">Me</span></h2>
+      </motion.div>
 
-        {/* Introduction */}
+      <div className="about-grid-premium">
+        {/* Left — profile */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mx-auto text-center mb-16"
+          className="about-left"
+          variants={fadeUp(0.15)}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
         >
-          <p className="text-lg text-gray-300 leading-relaxed mb-6">
-            I'm a passionate developer and designer currently pursuing my graduation, 
-            who loves creating beautiful, functional, and user-friendly digital experiences. 
-            With a growing foundation in both frontend and backend technologies, I bring 
-            ideas to life through clean code and creative design.
-          </p>
-          <p className="text-lg text-gray-300 leading-relaxed">
-            My journey in tech has been driven by curiosity and a constant desire to 
-            learn and grow. As a student developer, I specialize in building modern web 
-            applications that not only look great but also deliver exceptional performance 
-            and user experience.
-          </p>
+          <div className="profile-frame">
+            <div className="profile-img-wrap">
+              <img src="/images/profile.jpg" alt="Shubham Kagathara" className="profile-img" />
+            </div>
+            <div className="profile-ring ring-1" />
+            <div className="profile-ring ring-2" />
+            {/* floating badge */}
+            <motion.div
+              className="profile-badge"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              💻 Open to work
+            </motion.div>
+          </div>
         </motion.div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card glow className="text-center">
-                <h3 className="text-4xl md:text-5xl font-bold gradient-text mb-2">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                </h3>
-                <p className="text-gray-400 text-sm md:text-base">{stat.label}</p>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+        {/* Right — info */}
+        <motion.div
+          className="about-right"
+          variants={fadeUp(0.25)}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+        >
+          <p className="about-bio">
+            Hi, I'm <strong className="gradient-text">Shubham Kagathara</strong>, a passionate
+            student developer from Dhrol, Gujarat. I love transforming ideas into elegant,
+            functional digital experiences — from landing pages to full-stack web apps.
+          </p>
+          <p className="about-bio" style={{ marginTop: '1rem' }}>
+            I specialize in <strong>React</strong>, <strong>Node.js</strong>, and modern
+            UI/UX design. Every project I build is crafted with attention to detail,
+            clean code, and a focus on user experience.
+          </p>
 
-        {/* Timeline */}
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-center gradient-text mb-12">
-            My Journey
-          </h3>
-          <div className="space-y-8">
-            {timeline.map((item, index) => (
+          {/* Info cards */}
+          <div className="about-info-grid">
+            {INFO.map(({ emoji, title, desc }) => (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
+                key={title}
+                className="about-info-card"
+                whileHover={{ y: -4, borderColor: 'rgba(108,99,255,0.5)' }}
               >
-                <Card hover={false} className="relative">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple flex items-center justify-center">
-                        <item.icon className="text-2xl text-white" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="text-white font-bold">{item.year}</span>
-                        <div className="h-px flex-1 bg-gradient-to-r from-gray-600 to-transparent" />
-                      </div>
-                      <h4 className="text-xl font-bold text-white mb-1">{item.title}</h4>
-                      <p className="text-gray-400 mb-2">{item.company}</p>
-                      <p className="text-gray-400">{item.description}</p>
-                    </div>
-                  </div>
-                </Card>
+                <span className="info-emoji">{emoji}</span>
+                <div className="info-text">
+                  <strong>{title}</strong>
+                  <span>{desc}</span>
+                </div>
               </motion.div>
             ))}
           </div>
-        </div>
+
+          {/* CTA */}
+          <motion.a
+            href="/resume.jpg"
+            target="_blank"
+            className="btn-glow about-resume-btn"
+            whileHover={{ scale: 1.05, boxShadow: '0 0 28px rgba(108,99,255,0.5)' }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Download Resume ↓
+          </motion.a>
+        </motion.div>
       </div>
+
+      {/* Stats row */}
+      <motion.div
+        className="stats-row"
+        variants={fadeUp(0.4)}
+        initial="hidden"
+        animate={inView ? 'visible' : 'hidden'}
+      >
+        {STATS.map(({ value, suffix, label }) => (
+          <div key={label} className="stat-card-premium">
+            <span className="stat-number gradient-text">{value}{suffix}</span>
+            <span className="stat-label">{label}</span>
+          </div>
+        ))}
+      </motion.div>
     </section>
   );
-};
-
-export default About;
+}

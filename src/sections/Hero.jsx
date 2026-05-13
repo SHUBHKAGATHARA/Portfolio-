@@ -1,133 +1,158 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import Button from '../components/Button';
-import SocialIcons from '../components/SocialIcons';
-import { HiArrowDown } from 'react-icons/hi';
+import { FaGithub, FaLinkedin, FaInstagram, FaFacebook, FaArrowDown } from 'react-icons/fa';
 
-const Hero = () => {
+const ROLES = ['Full Stack Developer', 'React Developer', 'UI/UX Enthusiast', 'Problem Solver'];
 
-  const scrollToProjects = () => {
-    const element = document.querySelector('#projects');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+export default function Hero() {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [displayed, setDisplayed] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  /* Typing effect */
+  useEffect(() => {
+    const role = ROLES[roleIdx];
+    let timeout;
+    if (!deleting && displayed.length < role.length) {
+      timeout = setTimeout(() => setDisplayed(role.slice(0, displayed.length + 1)), 80);
+    } else if (!deleting && displayed.length === role.length) {
+      timeout = setTimeout(() => setDeleting(true), 1800);
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(role.slice(0, displayed.length - 1)), 40);
+    } else {
+      setDeleting(false);
+      setRoleIdx((i) => (i + 1) % ROLES.length);
     }
-  };
+    return () => clearTimeout(timeout);
+  }, [displayed, deleting, roleIdx]);
 
-  const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+
+
+  const socials = [
+    { icon: FaGithub,    href: 'https://github.com/SHUBHKAGATHARA',                label: 'GitHub' },
+    { icon: FaLinkedin,  href: 'https://linkedin.com',                              label: 'LinkedIn' },
+    { icon: FaInstagram, href: 'https://www.instagram.com/kagatharashubh_9/',       label: 'Instagram' },
+    { icon: FaFacebook,  href: 'https://www.facebook.com/share/1DNNX1SCTE/',        label: 'Facebook' },
+  ];
+
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 z-0">
-        {/* Hero Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage: 'url(/images/me-hero.jpg)',
-            filter: 'blur(8px)',
-          }}
-        />
-        
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-dark-900 via-dark-800/50 to-dark-900" />
-        
-        {/* Animated Gradient Blobs */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/30 rounded-full filter blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-purple/30 rounded-full filter blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      </div>
+    <section id="home" className="hero-premium">
+      {/* Background blobs */}
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
+      <div className="blob blob-3" />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* Floating grid lines */}
+      <div className="hero-grid" />
+
+      <div className="hero-content-premium">
+        {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          className="hero-badge"
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ delay: 0.2 }}
         >
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-gray-400 text-lg md:text-xl mb-4"
-          >
-            Hello, I'm
-          </motion.p>
-          
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6"
-          >
-            <span className="gradient-text">[YOUR NAME HERE]</span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-            className="text-2xl md:text-3xl text-gray-300 mb-8"
-          >
-            Developer <span className="text-gray-500">•</span> Designer <span className="text-gray-500">•</span> Creator
-          </motion.p>
-          
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12"
-          >
-            Crafting premium digital experiences with cutting-edge technologies and creative design
-          </motion.p>
-          
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-          >
-            <Button variant="primary" onClick={scrollToProjects}>
-              View Projects
-            </Button>
-            <Button variant="outline" onClick={scrollToContact}>
-              Contact Me
-            </Button>
-          </motion.div>
-          
-          {/* Social Icons */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.3 }}
-            className="flex justify-center mb-12"
-          >
-            <SocialIcons />
-          </motion.div>
-          
-          {/* Scroll Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="text-neon-cyan text-3xl"
-            >
-              <HiArrowDown />
-            </motion.div>
-          </motion.div>
+          <span className="badge-dot" />
+          Available for Freelance &amp; Internships
         </motion.div>
+
+        {/* Name */}
+        <motion.h1
+          className="hero-name"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, type: 'spring', stiffness: 80 }}
+        >
+          Shubham<br />
+          <span className="gradient-text">Kagathara</span>
+        </motion.h1>
+
+        {/* Typing role */}
+        <motion.p
+          className="hero-role"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.55 }}
+        >
+          {displayed}
+          <span className="cursor-blink">|</span>
+        </motion.p>
+
+        {/* Description */}
+        <motion.p
+          className="hero-desc"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7 }}
+        >
+          Student developer from Dhrol, Gujarat — crafting beautiful,
+          fast &amp; functional web experiences with modern technologies.
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          className="hero-btns"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85 }}
+        >
+          <motion.button
+            className="btn-glow"
+            onClick={() => scrollTo('projects')}
+            whileHover={{ scale: 1.06, boxShadow: '0 0 32px rgba(108,99,255,0.6)' }}
+            whileTap={{ scale: 0.96 }}
+          >
+            View Projects →
+          </motion.button>
+          <motion.button
+            className="btn-outline-premium"
+            onClick={() => scrollTo('contact')}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            Hire Me
+          </motion.button>
+        </motion.div>
+
+        {/* Social links */}
+        <motion.div
+          className="hero-socials"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.0 }}
+        >
+          {socials.map(({ icon: Icon, href, label }, i) => (
+            <motion.a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="social-btn"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.0 + i * 0.1 }}
+              whileHover={{ y: -4, scale: 1.15 }}
+            >
+              <Icon />
+            </motion.a>
+          ))}
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.button
+          className="scroll-indicator"
+          onClick={() => scrollTo('about')}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          aria-label="Scroll down"
+        >
+          <FaArrowDown />
+        </motion.button>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
